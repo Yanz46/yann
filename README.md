@@ -9,143 +9,57 @@ Bot WhatsApp berbahasa Indonesia berbasis [Baileys](https://github.com/WhiskeySo
 - Info: jadwal sholat, gempa BMKG, kurs, Wikipedia, kode QR, password acak
 - Dashboard web lokal (CPU/RAM, statistik, restart)
 
-> Bot ini memakai WhatsApp tidak resmi. Pakai nomor **cadangan**, bukan nomor utama.
-
----
+> Bot ini memakai WhatsApp tidak resmi. Pakai nomor cadangan, bukan nomor utama.
 
 ## Pasang di Termux
 
-### 1. Update & pasang tools
-
 ```bash
-pkg update -y && pkg upgrade -y
-pkg install -y git nodejs-lts ffmpeg
-termux-setup-storage
-```
-
-### 2. Download bot (folder `yann`)
-
-```bash
-cd \~
-git clone https://github.com/Yanz46/yann.git yann
-cd yann
-```
-
-### 3. Install otomatis
-
-```bash
+pkg install -y git
+git clone https://github.com/USERNAME/yann-bot.git
+cd yann-bot
 bash install-termux.sh
 ```
 
-Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka wizard nomor bot & API key (jika `.env` belum ada).
-
-### 4. Jalankan
+Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
+Setelah selesai:
 
 ```bash
 bash start.sh
 ```
 
-Masukkan **kode pairing** yang tampil di WhatsApp:  
-**Perangkat tertaut → Tautkan perangkat → Tautkan dengan nomor telepon**.
-
----
-
-## Ringkasan copy-paste
-
-```bash
-pkg update -y && pkg upgrade -y
-pkg install -y git nodejs-lts ffmpeg
-termux-setup-storage
-cd \~
-git clone https://github.com/Yanz46/yann.git yann
-cd yann
-bash install-termux.sh
-bash start.sh
-```
-
----
+Masukkan kode pairing yang tampil di WhatsApp: *Perangkat tertaut → Tautkan dengan nomor telepon*.
 
 ## API key
 
-Semua rahasia disimpan di file `.env` (hanya di HP kamu, sudah masuk `.gitignore`).  
-Ubah lewat `bash setup.sh` atau edit manual (lihat `.env.example`).
+Semua rahasia disimpan di file `.env` (hanya ada di HP kamu, sudah masuk `.gitignore`). Ubah lewat `bash setup.sh` atau edit manual (contoh: `.env.example`).
 
-| Variabel | Fungsi | Wajib |
-| :--- | :--- | :---: |
-| `PAIRING_NUMBER` | Nomor WA bot (`628xxx`) | Ya |
-| `GROQ_API_KEY` | Chat AI | Ya |
-| `CONTROLLER_NUMBERS` | Nomor pemilik (owner penuh) | Disarankan |
-| `GEMINI_API_KEY` | Baca gambar, `.ocr` | Tidak |
-| `OPENROUTER_API_KEY` | Cadangan baca gambar | Tidak |
-| `SUPABASE_URL` | Fitur `.swhd` | Tidak |
-| `SUPABASE_SERVICE_KEY` | Fitur `.swhd` | Tidak |
-| `DASHBOARD_TOKEN` | Kunci dashboard | Opsional |
+| Variabel | Fungsi | Wajib | Dapatkan |
+|---|---|---|---|
+| `PAIRING_NUMBER` | Nomor WA bot (628xxx) | Ya | nomor kamu |
+| `GROQ_API_KEY` | Chat AI | Ya | https://console.groq.com/keys |
+| `CONTROLLER_NUMBERS` | Nomor pemilik (owner penuh) | Disarankan | nomor pribadimu |
+| `GEMINI_API_KEY` | Baca gambar, `.ocr` | Tidak | https://aistudio.google.com/apikey |
+| `OPENROUTER_API_KEY` | Cadangan baca gambar | Tidak | https://openrouter.ai/keys |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Fitur `.swhd` | Tidak | lihat `swhd-supabase.sql` |
+| `DASHBOARD_TOKEN` | Kunci dashboard | Otomatis dari wizard | - |
 
-**Ambil key gratis**
-
-| Layanan | Link |
-| :--- | :--- |
-| Groq | https://console.groq.com/keys |
-| Gemini | https://aistudio.google.com/apikey |
-| OpenRouter | https://openrouter.ai/keys |
-
-Cek status kapan saja dengan `.cekkey` (isi key **tidak** ditampilkan).
-
----
+Cek status kapan saja dengan `.cekkey` (isi key tidak ditampilkan).
 
 ## Dashboard
 
-Buka di browser HP:
-
-```text
-http://127.0.0.1:3080/?token=ISI_DASHBOARD_TOKEN
-```
-
-Port diatur di `config.js`.
-
----
+Buka sekali `http://127.0.0.1:3080/?token=ISI_DASHBOARD_TOKEN` di browser HP. Port diatur di `config.js`.
 
 ## Perintah
 
-Ketik `.menu` di chat.
+Ketik `.menu` di chat. Daftar lengkap dan cara pakai: [docs/PANDUAN-FITUR.txt](docs/PANDUAN-FITUR.txt). Riwayat perubahan: [docs/CHANGELOG.txt](docs/CHANGELOG.txt). Panel/VPS: [docs/PANEL-VPS.txt](docs/PANEL-VPS.txt).
 
-| Perintah | Keterangan |
-| :--- | :--- |
-| `.menu` | Daftar fitur |
-| `.ai on` / `.ai off` | Nyalakan / matikan AI |
-| `.ai [pertanyaan]` | Tanya AI (wajib pakai `.ai`) |
-| `.cekkey` | Status API key |
-| `.botchat on` | Izinkan chat pribadi |
-| `.botgrup on` | Izinkan di grup |
-| `.restart` | Restart bot (owner) |
-
-Daftar lengkap: [docs/PANDUAN-FITUR.txt](docs/PANDUAN-FITUR.txt)  
-Riwayat perubahan: [docs/CHANGELOG.txt](docs/CHANGELOG.txt)  
-Panel / VPS: [docs/PANEL-VPS.txt](docs/PANEL-VPS.txt)
-
-Fitur baru di **v2.46**: `.sholat` `.gempa` `.kurs` `.wiki` `.pass` `.short` `.qrcode` `.pilih` `.dadu` `.koin` `.cekkey`
-
----
-
-## Trouble cepat
-
-| Masalah | Solusi |
-| :--- | :--- |
-| `GROQ_API_KEY belum diisi` | Jalankan `bash setup.sh` atau isi `.env` |
-| Error model / AI 404 | Isi di `.env`: `GROQ_MODEL=openai/gpt-oss-120b` |
-| Gagal `npm install` | Cek internet, lalu `bash start.sh --install-only` |
-| Bot mati saat Termux ditutup | Jangan di-swipe; biarkan sesi hidup / pakai `tmux` |
-| Ganti key | `bash setup.sh` |
-
----
+Fitur baru di v2.46: `.sholat` `.gempa` `.kurs` `.wiki` `.pass` `.short` `.qrcode` `.pilih` `.dadu` `.koin` `.cekkey`.
 
 ## Keamanan sebelum publish
 
-- Jangan commit `.env`, `session/`, `data/` (sudah di `.gitignore`).
+- Jangan commit `.env`, `session/`, `data/` (semuanya sudah di `.gitignore`).
 - Folder `session/` berisi login WhatsApp. Siapa pun yang memegangnya bisa mengambil alih nomor bot.
-- Kalau key pernah terlanjur ter-upload ke GitHub, **cabut dan buat key baru**. Menghapus file saja tidak cukup karena riwayat git masih menyimpannya.
-
----
+- Kalau key pernah terlanjur ter-upload ke GitHub, **cabut dan buat key baru**; menghapus file saja tidak cukup karena riwayat git menyimpannya.
 
 ## Lisensi
 

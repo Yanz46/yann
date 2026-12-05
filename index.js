@@ -757,6 +757,22 @@ async function handleNexray(sock, msg, jid, cmd, args) {
       return;
     }
 
+    if (cmd === "bratnime" || cmd === "bratanime") {
+      if (!input) return reply(usageMsg(".bratnime [teks]", ".bratnime halo", ["Stiker brat versi anime", "Bisa juga reply pesan teks"]));
+      await reply("bentar, lagi dibikin stikernya...");
+      const sticker = await nexray.makeBratAnime(input);
+      await sock.sendMessage(jid, { sticker }, { quoted: msg });
+      return;
+    }
+
+    if (cmd === "iqc") {
+      if (!input) return reply(usageMsg(".iqc [teks]", ".iqc Halo", ["Gambar chat gaya iPhone", "Bisa juga reply pesan teks"]));
+      await reply("bentar, lagi dibikin...");
+      const image = await nexray.makeIqc(input);
+      await sock.sendMessage(jid, { image }, { quoted: msg });
+      return;
+    }
+
     if (cmd === "tanyaustad" || cmd === "tanyaustadz") {
       if (!input) return reply(usageMsg(".tanyaustad [pertanyaan]", ".tanyaustad hukum main game"));
       await reply("bentar, lagi dibikin...");
@@ -1130,7 +1146,10 @@ async function handleAntiMedia(sock, msg, jid, isGroup, sub, cmd, args) {
   const type = ANTI_MAP[cmd]; // null = semua jenis
   const kinds = type ? [type] : antimedia.ALL;
   const current = antimedia.getTypes(jid);
-  const label = (list) => (list.length ? list.map((t) => antimedia.TYPES[t]).join(", ") : "-");
+  const label = (list) => {
+    const remain = antimedia.getRemaining(jid); // dibaca ulang tiap dipakai, supaya sisa waktu selalu terbaru
+    return list.length ? list.map((t) => antimedia.TYPES[t] + (remain[t] ? ` (sisa ${antimedia.fmtDuration(remain[t])})` : "")).join(", ") : "-";
+  };
   const status = () => [
     "`ANTI MEDIA`",
     `> Aktif: ${label(current)}`,
@@ -1138,17 +1157,38 @@ async function handleAntiMedia(sock, msg, jid, isGroup, sub, cmd, args) {
     "",
     "- .antimedia on/off (semua jenis)",
     "- .antiimage, .antivideo, .antisticker, .antiaudio, .antidoc on/off",
+    "- Pakai waktu: .antivideo 60s, .antisticker 5m, .antimedia 1jam (otomatis mati setelah waktunya)",
     "- Admin grup tidak kena hapus",
   ].join("\n");
 
-  const v = parseOnOff(args);
+  // argumen: on/off dan/atau durasi (60, 60s, 60detik, 5m, 5menit, 1jam, 1hari)
+  let v = null;
+  let ms = null;
+  let bad = "";
+  for (const tok of String(args || "").trim().split(/\s+/).filter(Boolean)) {
+    const oo = parseOnOff(tok);
+    if (oo !== null) { v = oo; continue; }
+    const d = antimedia.parseDuration(tok);
+    if (d !== null) { ms = d; continue; }
+    bad = tok;
+  }
+  if (bad) return reply(failMsg(cmd, [`"${bad}" tidak dikenali.`, "Contoh: .antivideo on, .antivideo off, .antivideo 60s, .antisticker 5m"]));
+  if (ms !== null && v === null) v = true; // ".antivideo 60s" = nyalakan selama 60 detik
   if (v === null) return reply(status());
+  if (v === true && ms !== null && (ms < antimedia.MIN_MS || ms > antimedia.MAX_MS)) {
+    return reply(failMsg(cmd, ["Waktu minimal 5 detik dan maksimal 7 hari.", "Contoh: .antivideo 60s, .antisticker 10m, .antimedia 2jam"]));
+  }
 
   if (v) {
     if (!antimedia.isBotAdmin(sock, meta)) {
       return reply(failMsg(cmd, ["Bot belum jadi admin grup.", "Jadikan bot admin dulu, lalu ketik ulang perintahnya."]));
     }
+    if (ms !== null) {
+      antimedia.setTimed(jid, kinds, ms);
+      return reply(`\`ANTI MEDIA\`\n> ON ✅ selama ${antimedia.fmtDuration(ms)}\n\n- Dilarang: ${type ? antimedia.TYPES[type] : "semua jenis"}\n- Otomatis mati setelah waktunya habis\n- Aktif sekarang: ${label(antimedia.getTypes(jid))}`);
+    }
     const now = antimedia.setTypes(jid, [...new Set([...current, ...kinds])]);
+    antimedia.clearUntil(jid, kinds); // ON biasa = permanen
     return reply(`\`ANTI MEDIA\`\n> ON ✅\n\n- Dilarang: ${label(now)}\n- Pesan anggota biasa akan dihapus bot`);
   }
   const now = antimedia.setTypes(jid, current.filter((t) => !kinds.includes(t)));
@@ -1454,6 +1494,7 @@ function attachMessageHandler(sock) {
   const sub = !!sock.isJadibot; // true = ini jadibot, bukan bot utama
   const onUpsert = async ({ messages, type }) => {
     for (const msg of messages) {
+      stc.rememberSound(msg); // ingat suara stiker bersuara yang lewat, supaya .swm dll tidak kehilangan audionya
       if (!msg.message) continue;
       // buka bungkus pesan sementara (disappearing/ephemeral, view-once), kalau tidak teks & perintahnya tidak terbaca
       try { msg.message = normalizeMessageContent?.(msg.message) || msg.message; } catch {}
@@ -1866,7 +1907,7 @@ function attachMessageHandler(sock) {
       }
 
       // --- .play / .ytplay / .brat / .bratvid / .tanyaustad / .qr / .tourl : sama aturan akses dengan .download ---
-      if (["play", "ytplay", "brat", "bratvid", "tanyaustad", "tanyaustadz", "qr", "qris", "tourl"].includes(cmd)) {
+      if (["play", "ytplay", "brat", "bratvid", "bratnime", "bratanime", "iqc", "tanyaustad", "tanyaustadz", "qr", "qris", "tourl"].includes(cmd)) {
         const personalOnNx = settings.get(isGroup ? "personalGroup" : "personalChat", true);
         if (fromMe || isOwner(msg, isGroup, sub) || isAdmin(msg, isGroup) || !personalOnNx || isAllowed(msg, jid, isGroup)) {
           await handleNexray(sock, msg, jid, cmd, args).catch((e) => console.error("Error nexray:", e.message));
@@ -2140,6 +2181,9 @@ async function start() {
       console.log(`${config.botName} online.`);
       stats.setWaStatus("open");
       kit.setSock(sock);
+      // anti-media berbatas waktu (.antivideo 60s dll): beri tahu grup saat waktunya habis
+      antimedia.onExpire((gid, types) =>
+        sock.sendMessage(gid, { text: `\`ANTI MEDIA\`\n> Waktu habis ⏰\n\n- ${types.map((t) => antimedia.TYPES[t]).join(", ")} boleh dikirim lagi` }).catch(() => {}));
       if (swhd.configured()) swhd.startSweeper((m, err) => (err ? console.error("swhd:", m) : logger.event("SWHD", m, "info")));
       jadibot.resume().catch((e) => console.error("Error resume jadibot:", e.message)); // lanjutkan jadibot tersimpan (sekali)
       const notify = settings.get("restartNotify", null);
