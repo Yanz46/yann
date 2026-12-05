@@ -14,10 +14,9 @@ Bot WhatsApp berbahasa Indonesia berbasis [Baileys](https://github.com/WhiskeySo
 ## Pasang di Termux
 
 ```bash
-pkg install -y git
-git clone https://github.com/USERNAME/yann-bot.git
-cd yann-bot
-bash install-termux.sh
+pkg upgrade && pkg update -y
+pkg install ffmpeg -y
+pkg install git -y
 ```
 
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
