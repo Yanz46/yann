@@ -13,7 +13,7 @@ Bot WhatsApp berbahasa Indonesia berbasis [Baileys](https://github.com/WhiskeySo
 
 ## Pasang di Termux
 
-DOWNLOAD [TERMUX](https://f-droid.org/repo/com.termux_1022.apk). DI SINI!
+DOWNLOAD TERMUX [DISINI](https://f-droid.org/repo/com.termux_1022.apk). 
 
 ```bash
 pkg upgrade && pkg update -y
