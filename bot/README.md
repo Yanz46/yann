@@ -17,6 +17,9 @@ Bot WhatsApp berbahasa Indonesia berbasis [Baileys](https://github.com/WhiskeySo
 pkg upgrade && pkg update -y
 pkg install ffmpeg -y
 pkg install git -y
+git clone https://github.com/Yanz46/yann.git
+cd yann
+pkg install yarn -y
 ```
 
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
