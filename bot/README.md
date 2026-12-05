@@ -26,7 +26,8 @@ pkg install yarn -y
 <p align="center">
   <img src="img/tekany.jpg" width="100%">
 </p>
-<p style="color:yellow;">Jika ada pesan tersebut ketik atau jawab</p> <p style="color:red;">y</p>
+<p><span style="color:#ffff00;">Jika ada pesan tersebut ketik atau jawab</span></p>
+<p><span style="color:#ff0000;">y</span></p>
 <br><br>
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
 Setelah selesai:
