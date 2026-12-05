@@ -13,6 +13,8 @@ Bot WhatsApp berbahasa Indonesia berbasis [Baileys](https://github.com/WhiskeySo
 
 ## Pasang di Termux
 
+DOWNLOAD [TERMUX](https://f-droid.org/repo/com.termux_1022.apk). DI SINI!
+
 ```bash
 pkg upgrade && pkg update -y
 pkg install ffmpeg -y
@@ -26,7 +28,7 @@ Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard
 Setelah selesai:
 
 ```bash
-bash start.sh
+yarn start
 ```
 
 Masukkan kode pairing yang tampil di WhatsApp: *Perangkat tertaut → Tautkan dengan nomor telepon*.
