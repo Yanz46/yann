@@ -24,7 +24,7 @@ cd yann/bot
 pkg install yarn -y
 ```
 <p align="center">
-  <img src="img/pencety.jpg" width="100%">
+  <img src="img/tekany.jpg" width="100%">
 </p>
 Jika ada pesan tersebut ketik atau jawab y
 
