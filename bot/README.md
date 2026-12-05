@@ -18,7 +18,7 @@ pkg upgrade && pkg update -y
 pkg install ffmpeg -y
 pkg install git -y
 git clone https://github.com/Yanz46/yann.git
-cd yann
+cd yann/bot
 pkg install yarn -y
 ```
 
