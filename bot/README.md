@@ -23,6 +23,10 @@ git clone https://github.com/Yanz46/yann.git
 cd yann/bot
 pkg install yarn -y
 ```
+<p align="center">
+  <img src="img/pencety.jpg" width="100%">
+</p>
+Jika ada pesan tersebut ketik atau jawab y
 
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
 Setelah selesai:
