@@ -28,7 +28,7 @@ pkg install yarn -y
 </p>
 <p><span style="color:#ffff00;">Jika ada pesan tersebut ketik atau jawab</span></p>
 <p><span style="color:#ff0000;">y</span></p>
-<br><br>
+<br>
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
 Setelah selesai:
 
