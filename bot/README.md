@@ -36,10 +36,10 @@ Setelah selesai:
 yarn start
 ```
 <p align="center">
-  <img src="img/inputno.png" width="100%">
+  <img src="img/inputno.jpg" width="100%">
 </p>
-**MASUKKAN NOMOR HP BOT KAMU PAKAI 62XXXX JANGAN +62XXXX**
-
+<b>MASUKKAN NOMOR HP BOT KAMU PAKAI 62XXXX JANGAN +62XXXX</b>
+<b></b>
 Masukkan kode pairing yang tampil di WhatsApp: *Perangkat tertaut → Tautkan dengan nomor telepon*.
 
 ## API key
