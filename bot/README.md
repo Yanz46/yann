@@ -27,7 +27,7 @@ pkg install yarn -y
   <img src="img/tekany.jpg" width="100%">
 </p>
 Jika ada pesan tersebut ketik atau jawab y
-
+<br><br>
 Skrip itu memasang Node.js + ffmpeg, mengunduh dependensi, lalu membuka **wizard** yang menanyakan nomor bot dan API key.
 Setelah selesai:
 
