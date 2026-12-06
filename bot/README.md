@@ -42,22 +42,6 @@ yarn start
 <b></b>
 Masukkan kode pairing yang tampil di WhatsApp: *Perangkat tertaut → Tautkan dengan nomor telepon*.
 
-## API key
-
-Semua rahasia disimpan di file `.env` (hanya ada di HP kamu, sudah masuk `.gitignore`). Ubah lewat `bash setup.sh` atau edit manual (contoh: `.env.example`).
-
-| Variabel | Fungsi | Wajib | Dapatkan |
-|---|---|---|---|
-| `PAIRING_NUMBER` | Nomor WA bot (628xxx) | Ya | nomor kamu |
-| `GROQ_API_KEY` | Chat AI | Ya | https://console.groq.com/keys |
-| `CONTROLLER_NUMBERS` | Nomor pemilik (owner penuh) | Disarankan | nomor pribadimu |
-| `GEMINI_API_KEY` | Baca gambar, `.ocr` | Tidak | https://aistudio.google.com/apikey |
-| `OPENROUTER_API_KEY` | Cadangan baca gambar | Tidak | https://openrouter.ai/keys |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Fitur `.swhd` | Tidak | lihat `swhd-supabase.sql` |
-| `DASHBOARD_TOKEN` | Kunci dashboard | Otomatis dari wizard | - |
-
-Cek status kapan saja dengan `.cekkey` (isi key tidak ditampilkan).
-
 ## Dashboard
 
 Buka sekali `http://127.0.0.1:3080/?token=ISI_DASHBOARD_TOKEN` di browser HP. Port diatur di `config.js`.
@@ -67,12 +51,6 @@ Buka sekali `http://127.0.0.1:3080/?token=ISI_DASHBOARD_TOKEN` di browser HP. Po
 Ketik `.menu` di chat. Daftar lengkap dan cara pakai: [docs/PANDUAN-FITUR.txt](docs/PANDUAN-FITUR.txt). Riwayat perubahan: [docs/CHANGELOG.txt](docs/CHANGELOG.txt). Panel/VPS: [docs/PANEL-VPS.txt](docs/PANEL-VPS.txt).
 
 Fitur baru di v2.46: `.sholat` `.gempa` `.kurs` `.wiki` `.pass` `.short` `.qrcode` `.pilih` `.dadu` `.koin` `.cekkey`.
-
-## Keamanan sebelum publish
-
-- Jangan commit `.env`, `session/`, `data/` (semuanya sudah di `.gitignore`).
-- Folder `session/` berisi login WhatsApp. Siapa pun yang memegangnya bisa mengambil alih nomor bot.
-- Kalau key pernah terlanjur ter-upload ke GitHub, **cabut dan buat key baru**; menghapus file saja tidak cukup karena riwayat git menyimpannya.
 
 ## Lisensi
 
